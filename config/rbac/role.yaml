@@ -160,6 +160,8 @@ rules:
   - apiextensions.k8s.io
   resourceNames:
   - aiguardrails.aigateway.opendatahub.io
+  - policies.praxis.io
+  - proxies.praxis.io
   resources:
   - customresourcedefinitions
   verbs:
@@ -685,6 +687,41 @@ rules:
   - patch
   - watch
 - apiGroups:
+  - praxis.io
+  resources:
+  - policies
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - praxis.io
+  resources:
+  - policies/status
+  - proxies/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - praxis.io
+  resources:
+  - proxies
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - praxis.io
+  resources:
+  - proxies/finalizers
+  verbs:
+  - update
+- apiGroups:
   - rbac.authorization.k8s.io
   resourceNames:
   - grid-operator-crd
@@ -722,6 +759,8 @@ rules:
 - apiGroups:
   - rbac.authorization.k8s.io
   resourceNames:
+  - ai-gateway-controller-praxis-core-role
+  - ai-gateway-controller-praxis-core-rolebinding
   - ai-gateway-controller-role
   - ai-gateway-controller-rolebinding
   - payload-processing-reader

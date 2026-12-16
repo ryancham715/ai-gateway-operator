@@ -113,14 +113,20 @@ import (
 // ai-gateway-controller deployment - permissions to deploy its vendored manifests
 // (fetched by make get-manifests; do not edit config/manifests/aigatewaycontroller/
 // RBAC here).
-// +kubebuilder:rbac:groups=rbac.authorization.k8s.io,resources=clusterroles;clusterrolebindings,resourceNames=ai-gateway-controller-role;ai-gateway-controller-rolebinding;payload-processing-reader,verbs=get;update;patch;delete
+// +kubebuilder:rbac:groups=rbac.authorization.k8s.io,resources=clusterroles;clusterrolebindings,resourceNames=ai-gateway-controller-role;ai-gateway-controller-rolebinding;payload-processing-reader;ai-gateway-controller-praxis-core-role;ai-gateway-controller-praxis-core-rolebinding,verbs=get;update;patch;delete
 // ai-gateway-controller-role also grants cluster-wide clusterroles/clusterrolebindings update
 // (payload-processing-reader per tenant). Cluster-scoped update here is required for
 // RBAC escalation when AGO applies that vendored ClusterRole.
 // +kubebuilder:rbac:groups=aigateway.opendatahub.io,resources=aiguardrails,verbs=get;list;watch
 // +kubebuilder:rbac:groups=aigateway.opendatahub.io,resources=aiguardrails/status,verbs=get;patch
 // +kubebuilder:rbac:groups=trustyai.opendatahub.io,resources=nemoguardrails,verbs=get;list;watch
-// +kubebuilder:rbac:groups=apiextensions.k8s.io,resources=customresourcedefinitions,resourceNames=aiguardrails.aigateway.opendatahub.io,verbs=get;update;patch;delete
+// +kubebuilder:rbac:groups=apiextensions.k8s.io,resources=customresourcedefinitions,resourceNames=aiguardrails.aigateway.opendatahub.io;proxies.praxis.io;policies.praxis.io,verbs=get;update;patch;delete
+// Escalation for ai-gateway-controller-praxis-core-role (praxis.io Proxy/Policy reconcilers).
+// +kubebuilder:rbac:groups=praxis.io,resources=proxies,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=praxis.io,resources=proxies/status,verbs=get;update;patch
+// +kubebuilder:rbac:groups=praxis.io,resources=proxies/finalizers,verbs=update
+// +kubebuilder:rbac:groups=praxis.io,resources=policies,verbs=get;list;watch
+// +kubebuilder:rbac:groups=praxis.io,resources=policies/status,verbs=get;update;patch
 
 // MaaS RBAC escalation for manager-role — permissions granted inside vendored maascontroller ClusterRoles.
 // Required so ai-gateway-operator can create/patch those roles without RBAC escalation errors.
